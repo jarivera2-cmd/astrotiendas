@@ -1,0 +1,80 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout titulo="Tienda Austro | Nosotros">
+  <section class="nosotros">
+    <div class="encabezado">
+      <span class="badge">Sobre Nosotros</span>
+      <h1>Nuestra historia y compromiso</h1>
+      <p>
+        En Tienda Austro impulsamos productos elaborados en la región, conectando
+        creadores locales con clientes que buscan calidad y autenticidad.
+      </p>
+    </div>
+
+    <div class="grid-beneficios">
+      <Beneficio
+        icono="🏔️"
+        titulo="Origen del Austro"
+        texto="Valoramos el trabajo de productores y talleres artesanales de la zona."
+      />
+      <Beneficio
+        icono="📦"
+        titulo="Empaque Seguro"
+        texto="Cuidamos cada detalle para que tus pedidos lleguen en buen estado."
+      />
+      <Beneficio
+        icono="🤝"
+        titulo="Trato Cercano"
+        texto="Atención directa y clara desde que eliges tu producto hasta la entrega."
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nosotros {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    color: #e5ded8;
+  }
+
+  .encabezado {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .badge {
+    display: inline-block;
+    background-color: #9e2a1c;
+    color: #ffffff;
+    border: 1px solid #c84b31;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+  }
+
+  h1 {
+    margin: 0 0 0.9rem;
+    color: #ffffff;
+    font-size: 2rem;
+  }
+
+  p {
+    margin: 0;
+    color: #d6cdc5;
+    line-height: 1.6;
+  }
+
+  .grid-beneficios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+</style>

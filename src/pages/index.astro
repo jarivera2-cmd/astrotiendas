@@ -1,11 +1,71 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Beneficio from '../components/Beneficio.astro';
+import { productos } from '../productos.js';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Inicio | Austro Tienda">
+  <main class="main-content">
+    <section class="hero">
+      <h1>Austro Tienda</h1>
+      <p>Productos locales y catálogo actualizado con Astro.</p>
+      <a href="/nosotros" class="btn">Conocer más</a>
+    </section>
+
+    <section class="beneficios">
+      <Beneficio icono="🚚" titulo="Envíos rápidos" texto="Despachos seguros a todo el país." />
+      <Beneficio icono="✅" titulo="Calidad garantizada" texto="Productos seleccionados y verificados." />
+      <Beneficio icono="💬" titulo="Atención directa" texto="Soporte rápido ante cualquier consulta." />
+    </section>
+
+    <section class="catalogo">
+      <h2>Productos</h2>
+      <div class="grid">
+        {productos.map((item) => (
+          <article class="card">
+            <h3>{item.nombre ?? item.titulo}</h3>
+            {item.precio && <p class="precio">{item.precio}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
 </Layout>
+
+<style>
+  .main-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+  .hero {
+    text-align: center;
+    padding: 2.5rem 1rem;
+  }
+  .btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.7rem 1.25rem;
+    border-radius: 8px;
+    text-decoration: none;
+    background: #6d28d9;
+    color: #fff;
+    font-weight: 600;
+  }
+  .beneficios,
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .card {
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .precio {
+    font-weight: 700;
+    margin-top: 0.5rem;
+  }
+</style>
